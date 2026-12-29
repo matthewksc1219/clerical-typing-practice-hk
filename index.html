@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>文書職系打字練習 Clerical Typing Practice HK</title>
+<meta name="description" content="免費中文、英文打字練習及 Word／Excel 技能測驗準備，民間練習工具，與公務員事務局無關。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#b7791f">
+<style>
+:root{--bg:#fff8ec;--card:#fffdf8;--ink:#33241a;--muted:#7a6552;--gold:#b7791f;--gold2:#f2c14e;--line:#ecd9b8;--ok:#1a9e54;--bad:#d33;--fs:17px}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang HK","Microsoft JhengHei",system-ui,sans-serif;background:linear-gradient(180deg,#fff3d9,var(--bg) 320px);color:var(--ink);font-size:var(--fs);line-height:1.6;padding-bottom:92px}
+header{max-width:980px;margin:0 auto;padding:20px 16px 8px;display:flex;gap:14px;align-items:center}
+.mascot{width:72px;height:72px;flex:none}
+h1{font-size:1.55em;margin:0;line-height:1.3}.sub{color:var(--muted);margin:2px 0 0}
+main{max-width:980px;margin:0 auto;padding:8px 16px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(183,121,31,.10)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button,select,input[type=number]{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px}
+button.on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:700}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.passage{font-size:1.25em;line-height:2;background:#fff6e3;border:1px solid var(--line);border-radius:14px;padding:16px;word-break:break-word;letter-spacing:.02em}
+.passage .ok{color:var(--ok)}.passage .bad{color:var(--bad);background:rgba(220,50,50,.12);border-radius:3px}.passage .cur{border-bottom:3px solid var(--gold)}
+textarea{width:100%;min-height:110px;font:inherit;font-size:1.15em;line-height:1.7;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+.stats{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted)}.stats b{color:var(--ink);font-size:1.25em}
+.bar{height:12px;background:#f3e5c8;border-radius:999px;position:relative;margin:22px 4px 8px}
+.fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:999px;width:0%;transition:width .3s}
+.mark{position:absolute;top:-6px;width:3px;height:24px;background:var(--ink)}
+.mark span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.78em;color:var(--muted)}
+.result{display:none;background:#fff6e3;border:1px solid var(--line);border-radius:14px;padding:14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.97);border-top:1px solid var(--line);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;border-radius:0;background:none;padding:10px 2px;font-size:.88em;min-height:60px;white-space:nowrap}
+nav.tabs button.on{background:#fbeecd;color:var(--ink);box-shadow:inset 0 3px 0 var(--gold)}
+section.page{display:none}section.page.on{display:block}
+.q{border-top:1px solid var(--line);padding:14px 0}.q:first-of-type{border-top:0}
+.q .opts{display:grid;gap:8px;margin-top:8px}.q .opts button{text-align:left;border-radius:12px}
+.q .opts button.right{background:#e2f6e9;border-color:var(--ok)}.q .opts button.wrong{background:#fde7e7;border-color:var(--bad)}
+.explain{display:none;color:var(--muted);margin-top:8px}
+label.task{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;cursor:pointer}
+label.task:hover{background:#fff6e3}label.task input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--gold)}
+label.task.done .t{text-decoration:line-through;color:var(--muted)}
+label.task small{display:block;color:var(--muted)}
+.trend{display:flex;align-items:flex-end;gap:4px;height:90px;margin:10px 0}
+.trend div{flex:1;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:4px 4px 0 0;min-height:4px}
+footer{max-width:980px;margin:0 auto;padding:0 16px 16px;color:var(--muted);font-size:.9em}
+.adv{display:none}body.advanced .adv{display:flex}
+@media(max-width:560px){.mascot{width:54px;height:54px}h1{font-size:1.3em}.passage{font-size:1.12em}}
+</style>
+</head>
+<body>
+<header>
+<svg class="mascot" viewBox="0 0 100 100" role="img" aria-label="吉祥物"><circle cx="50" cy="46" r="34" fill="#f2c14e"/><circle cx="38" cy="42" r="8" fill="#fff"/><circle cx="62" cy="42" r="8" fill="#fff"/><circle cx="38" cy="43" r="4" fill="#33241a"/><circle cx="62" cy="43" r="4" fill="#33241a"/><path d="M40 60q10 8 20 0" stroke="#33241a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="24" y="76" width="52" height="16" rx="5" fill="#b7791f"/><circle cx="34" cy="84" r="2.4" fill="#fff"/><circle cx="46" cy="84" r="2.4" fill="#fff"/><circle cx="58" cy="84" r="2.4" fill="#fff"/><circle cx="68" cy="84" r="2.4" fill="#fff"/></svg>
+<div><h1 data-i18n="title">文書職系打字練習</h1><p class="sub" data-i18n="subtitle">中文・英文打字＋Word／Excel 技能測驗準備，完全免費</p></div>
+</header>
+<main>
+<div class="card">
+<div class="row" role="group" aria-label="settings">
+<span data-i18n="lang">語言</span>
+<button data-setlang="zh-Hant">繁體</button><button data-setlang="zh-Hans">简体</button><button data-setlang="en">English</button>
+<span data-i18n="mode">模式</span>
+<button id="modeGeneral" class="on" data-i18n="general">一般</button><button id="modeAdv" data-i18n="advanced">進階</button>
+<span data-i18n="fontsize">字體</span>
+<button data-font="17">標準</button><button data-font="19">大</button><button data-font="22">特大</button>
+</div>
+<p style="margin:4px 0;color:var(--muted)" data-i18n="privacy">成績只存喺你部裝置，唔上傳、唔收集個人資料。</p>
+</div>
+
+<section class="page on" id="page-zh"></section>
+<section class="page" id="page-en"></section>
+<section class="page" id="page-word"></section>
+<section class="page" id="page-excel"></section>
+<section class="page" id="page-records"></section>
+</main>
+<footer>
+<p data-i18n="disclaimer">本網站係民間免費練習工具，與公務員事務局及香港特別行政區政府無關，唔係官方網站。測驗要求以公務員事務局公布為準。</p>
+<p>《文書職系打字練習 Clerical Typing Practice HK》為工作名稱，商標未正式查冊。MIT License・冇廣告・免費使用。</p>
+</footer>
+<nav class="tabs" aria-label="main">
+<button data-page="zh" class="on">⌨️ <span data-i18n="tabZh">中文打字</span></button>
+<button data-page="en">⌨️ <span data-i18n="tabEn">英文打字</span></button>
+<button data-page="word">📄 Word</button>
+<button data-page="excel">📊 Excel</button>
+<button data-page="records">🏆 <span data-i18n="tabRecords">成績紀錄</span></button>
+</nav>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem("ctp_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ctp_"+k,JSON.stringify(v))}catch(e){}}};
+const I18N={
+"zh-Hant":{title:"文書職系打字練習",subtitle:"中文・英文打字＋Word／Excel 技能測驗準備，完全免費",lang:"語言",mode:"模式",general:"一般",advanced:"進階",fontsize:"字體",privacy:"成績只存喺你部裝置，唔上傳、唔收集個人資料。",tabZh:"中文打字",tabEn:"英文打字",tabRecords:"成績紀錄",disclaimer:"本網站係民間免費練習工具，與公務員事務局及香港特別行政區政府無關，唔係官方網站。測驗要求以公務員事務局公布為準。",min:"分鐘",customMin:"自訂分鐘",choosePassage:"自選練習文",passageNote:"練習文保留原文",timeLeft:"剩餘秒數",speed:"速度",unit:"字/分鐘",keys:"鍵次/分鐘",acc:"準確率",typed:"已打",next:"換一篇",reset:"重新開始",finish:"提早交卷",placeholder:"撳呢度開始打字，計時會自動開始…",targetCA:"文書助理",targetACO:"助理文書主任",best:"最佳紀錄",quiz:"選擇題",tasks:"操作題目清單",score:"得分",clear:"清除所有紀錄",records:"成績紀錄",recent:"最近練習走勢",noRecord:"未有紀錄，快啲開始第一次練習啦！",detail:"詳細統計",correct:"打啱",wrong:"打錯"},
+"zh-Hans":{title:"文书职系打字练习",subtitle:"中文・英文打字＋Word／Excel 技能测验准备，完全免费",lang:"语言",mode:"模式",general:"一般",advanced:"进阶",fontsize:"字体",privacy:"成绩只存在你的装置，不上传、不收集个人资料。",tabZh:"中文打字",tabEn:"英文打字",tabRecords:"成绩纪录",disclaimer:"本网站是民间免费练习工具，与公务员事务局及香港特别行政区政府无关，不是官方网站。测验要求以公务员事务局公布为准。",min:"分钟",customMin:"自订分钟",choosePassage:"自选练习文",passageNote:"练习文保留原文",timeLeft:"剩余秒数",speed:"速度",unit:"字/分钟",keys:"键次/分钟",acc:"准确率",typed:"已打",next:"换一篇",reset:"重新开始",finish:"提早交卷",placeholder:"按这里开始打字，计时会自动开始…",targetCA:"文书助理",targetACO:"助理文书主任",best:"最佳纪录",quiz:"选择题",tasks:"操作题目清单",score:"得分",clear:"清除所有纪录",records:"成绩纪录",recent:"最近练习走势",noRecord:"未有纪录，快开始第一次练习吧！",detail:"详细统计",correct:"打对",wrong:"打错"},
+"en":{title:"Clerical Typing Practice HK",subtitle:"Chinese & English typing plus Word / Excel skills test practice, free",lang:"Language",mode:"Mode",general:"General",advanced:"Advanced",fontsize:"Font size",privacy:"Results are stored only on your device. Nothing is uploaded or collected.",tabZh:"Chinese",tabEn:"English",tabRecords:"Records",disclaimer:"This is an unofficial free practice tool, not affiliated with the Civil Service Bureau or the HKSAR Government. Official requirements prevail.",min:"min",customMin:"Custom minutes",choosePassage:"Choose passage",passageNote:"Passages stay in original language",timeLeft:"Seconds left",speed:"Speed",unit:"words/min",keys:"keys/min",acc:"Accuracy",typed:"Typed",next:"New passage",reset:"Restart",finish:"Finish now",placeholder:"Tap here and start typing; timer starts automatically…",targetCA:"Clerical Assistant",targetACO:"Assistant Clerical Officer",best:"Best",quiz:"Quiz",tasks:"Hands-on task checklist",score:"Score",clear:"Clear all records",records:"Records",recent:"Recent practice trend",noRecord:"No records yet. Start your first practice!",detail:"Detailed stats",correct:"Correct",wrong:"Wrong"}};
+let lang=store.get("lang","zh-Hant");const t=k=>(I18N[lang]&&I18N[lang][k])||I18N["zh-Hant"][k]||k;
+function applyLang(){document.documentElement.lang=lang;$$("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+$$("[data-setlang]").forEach(b=>b.classList.toggle("on",b.dataset.setlang===lang));renderAll();}
+$$("[data-setlang]").forEach(b=>b.onclick=()=>{lang=b.dataset.setlang;store.set("lang",lang);applyLang();});
+let font=store.get("font",17);function applyFont(){document.documentElement.style.setProperty("--fs",font+"px");
+$$("[data-font]").forEach(b=>b.classList.toggle("on",+b.dataset.font===font));}
+$$("[data-font]").forEach(b=>b.onclick=()=>{font=+b.dataset.font;store.set("font",font);applyFont();});
+let adv=store.get("adv",false);function applyMode(){document.body.classList.toggle("advanced",adv);
+$("#modeGeneral").classList.toggle("on",!adv);$("#modeAdv").classList.toggle("on",adv);}
+$("#modeGeneral").onclick=()=>{adv=false;store.set("adv",adv);applyMode();};
+$("#modeAdv").onclick=()=>{adv=true;store.set("adv",adv);applyMode();};
+$$("nav.tabs button").forEach(b=>b.onclick=()=>{$$("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
+$$("section.page").forEach(s=>s.classList.toggle("on",s.id==="page-"+b.dataset.page));
+if(b.dataset.page==="records")renderRecords();window.scrollTo({top:0});});
+const PASSAGES={
+zh:[
+"本校現誠聘資訊科技支援人員一名，負責管理校園電腦系統，協助教師使用電子學習平台，並處理學生資料更新及一般文書工作。申請人須具備學校工作經驗，熟悉學校行政及管理系統，能獨立處理電腦硬件及網絡問題，具良好溝通技巧，工作認真負責。",
+"各位家長：學校將於下星期五舉行家長日，歡迎家長到校與班主任會面，了解子女的學習進度及校園生活。請家長於本星期三或之前填妥回條，並透過學校應用程式預約會面時間。如有查詢，請致電校務處聯絡職員，我們會盡快回覆。",
+"政府部門現招聘文書助理，負責一般辦公室支援服務，包括人事、財務及會計、顧客服務、發牌及註冊、統計職務及資訊科技支援。申請人須具備中英文文書處理能力，熟悉一般商業電腦軟件，並通過基本法及香港國安法測試，方可獲考慮聘用。",
+"本機構為非牟利社會服務團體，現誠聘行政助理，負責處理中心日常行政工作，包括文件存檔、會議紀錄、活動報名及查詢接待。申請人須熟悉文書處理及試算表軟件，具社福機構工作經驗者優先，工作地點為屯門區，歡迎有心服務社區的人士申請。",
+"教育局提醒學校，須妥善保存學生個人資料，並定期更新學校行政系統內的學生紀錄。校方應安排專人負責資料輸入及核對，確保資料準確無誤。如發現資料有誤，應即時更正並通知有關家長及部門跟進處理，以免影響學生的學習安排。",
+"為提升行政效率，本中心將於下月推行電子檔案管理系統，所有文件須掃描存檔並按類別編號。職員須於指定日期前完成培訓，學習系統操作及資料保安守則。如在操作上遇到困難，可聯絡資訊科技組同事協助，我們會提供技術支援。"],
+en:[
+"The school is looking for an information technology support officer to manage computer systems, assist teachers with electronic learning platforms, and update student records. Applicants should have school working experience, be familiar with school administration systems, and have good communication skills.",
+"Dear parents, the school will hold a parents day next Friday. You are welcome to meet the class teacher to discuss the learning progress and school life of your child. Please return the reply slip and make an appointment through the school application before Wednesday.",
+"The department is recruiting clerical assistants to provide general office support services, including personnel, finance and accounting, customer service, licensing and registration, statistics and information technology support. Applicants must have good Chinese and English typing skills.",
+"Our organisation is a non-profit social service agency. We are now inviting applications for the post of administrative assistant to handle daily office work, meeting records, activity enrolment and public enquiries at our centre in Tuen Mun. Experience in social services is preferred.",
+"Schools are reminded to keep student personal data properly and update student records in the school administration system regularly. Staff should check the data carefully to make sure it is accurate. If any error is found, please correct it and inform the parents concerned.",
+"To improve office efficiency, our centre will introduce an electronic filing system next month. All documents must be scanned, filed and numbered by category. Staff are required to complete the training before the specified date and learn the system operation and data security rules."]};
+const TARGETS={zh:{ca:15,aco:20},en:{ca:20,aco:30}};
+function typingPage(kind){
+ const el=$("#page-"+kind);
+ el.innerHTML=`<div class="card">
+ <h2 style="margin-top:0">${kind==="zh"?t("tabZh"):t("tabEn")}</h2>
+ <p style="color:var(--muted)">${t("passageNote")}・${t("targetACO")} ${TARGETS[kind].aco} ${t("unit")}・${t("targetCA")} ${TARGETS[kind].ca} ${t("unit")}${kind==="en"?"（5 keys = 1 word）":""}</p>
+ <div class="row">${[1,3,5].map(m=>`<button data-min="${m}" class="${m===1?"on":""}">${m} ${t("min")}</button>`).join("")}
+ <span class="adv row" style="margin:0"><label>${t("customMin")} <input type="number" data-custom min="1" max="30" value="2" style="width:80px"></label>
+ <label>${t("choosePassage")} <select data-passage>${PASSAGES[kind].map((_,i)=>`<option value="${i}">${i+1}</option>`).join("")}</select></label></span></div>
+ <div class="passage" data-text></div>
+ <div class="bar"><div class="fill" data-fill></div>
+ <div class="mark" data-mark-ca><span>${t("targetCA")} ${TARGETS[kind].ca}</span></div>
+ <div class="mark" data-mark-aco><span>${t("targetACO")} ${TARGETS[kind].aco}</span></div></div>
+ <div class="stats"><span>⏱ ${t("timeLeft")} <b data-time>60</b></span><span>${t("speed")} <b data-speed>0</b> ${t("unit")}</span>
+ ${kind==="en"?`<span><b data-keys>0</b> ${t("keys")}</span>`:""}
+ <span>${t("acc")} <b data-acc>100%</b></span><span>${t("typed")} <b data-typed>0</b></span>
+ <span>${t("best")} <b data-best>—</b></span></div>
+ <div class="adv stats"><span>${t("detail")}：${t("correct")} <b data-correct>0</b>・${t("wrong")} <b data-wrong>0</b></span></div>
+ <textarea data-input placeholder="${t("placeholder")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="typing input"></textarea>
+ <div class="row"><button data-next>${t("next")}</button><button data-reset>${t("reset")}</button><button data-finish>${t("finish")}</button></div>
+ <div class="result" data-result></div></div>`;
+ const q=s=>el.querySelector(s);
+ let mins=1,idx=Math.floor(Math.random()*PASSAGES[kind].length),text=PASSAGES[kind][idx],started=null,timer=null,done=false;
+ const maxScale=TARGETS[kind].aco*1.4;
+ q("[data-mark-ca]").style.left=(TARGETS[kind].ca/maxScale*100)+"%";
+ q("[data-mark-aco]").style.left=(TARGETS[kind].aco/maxScale*100)+"%";
+ function stats(){const v=q("[data-input]").value;let correct=0;
+  for(let i=0;i<v.length&&i<text.length;i++)if(v[i]===text[i])correct++;
+  const elapsed=started?(Date.now()-started)/1000:0;
+  const perMin=elapsed>1?correct/elapsed*60:0;
+  const speed=kind==="en"?perMin/5:perMin;
+  return{v,correct,elapsed,speed,keys:perMin,acc:v.length?correct/v.length:1};}
+ function render(){const v=q("[data-input]").value;let html="";
+  for(let i=0;i<text.length;i++){const c=text[i]===" "?"&nbsp;":text[i];
+   if(i<v.length)html+=`<span class="${v[i]===text[i]?"ok":"bad"}">${c}</span>`;
+   else if(i===v.length)html+=`<span class="cur">${c}</span>`;else html+=c;}
+  q("[data-text]").innerHTML=html;const s=stats();
+  q("[data-speed]").textContent=Math.round(s.speed);
+  if(kind==="en")q("[data-keys]").textContent=Math.round(s.keys);
+  q("[data-acc]").textContent=Math.round(s.acc*100)+"%";
+  q("[data-typed]").textContent=s.v.length;
+  q("[data-correct]").textContent=s.correct;
+  q("[data-wrong]").textContent=Math.max(0,s.v.length-s.correct);
+  q("[data-fill]").style.width=Math.min(100,s.speed/maxScale*100)+"%";
+  const best=store.get("best_"+kind,0);
+  q("[data-best]").textContent=best?best+" "+t("unit"):"—";}
+ function reset(newText){done=false;started=null;clearInterval(timer);
+  if(newText){idx=Math.floor(Math.random()*PASSAGES[kind].length);text=PASSAGES[kind][idx];}
+  const inp=q("[data-input]");inp.value="";inp.disabled=false;
+  q("[data-time]").textContent=mins*60;q("[data-result]").style.display="none";render();}
+ function finish(){if(done||!started)return;done=true;clearInterval(timer);
+  q("[data-input]").disabled=true;const s=stats();
+  const finalSpeed=Math.round((kind==="en"?s.correct/5:s.correct)/Math.max(s.elapsed,1)*60);
+  const sessions=store.get("sessions",[]);
+  sessions.push({kind,speed:finalSpeed,acc:Math.round(s.acc*100),mins,at:new Date().toISOString()});
+  store.set("sessions",sessions.slice(-200));
+  if(finalSpeed>store.get("best_"+kind,0))store.set("best_"+kind,finalSpeed);
+  const tg=TARGETS[kind];let msg=`🏁 ${t("speed")} <b>${finalSpeed} ${t("unit")}</b>・${t("acc")} <b>${Math.round(s.acc*100)}%</b><br>`;
+  if(finalSpeed>=tg.aco)msg+=`🎉 ${t("targetACO")} ✓`;
+  else if(finalSpeed>=tg.ca)msg+=`✅ ${t("targetCA")} ✓・${t("targetACO")} -${tg.aco-finalSpeed}`;
+  else msg+=`💪 ${t("targetCA")} -${tg.ca-finalSpeed}`;
+  const r=q("[data-result]");r.innerHTML=msg;r.style.display="block";render();}
+ q("[data-input]").addEventListener("input",()=>{if(done)return;
+  if(!started){started=Date.now();timer=setInterval(()=>{
+   const left=mins*60-(Date.now()-started)/1000;
+   q("[data-time]").textContent=Math.max(0,Math.ceil(left));render();
+   if(left<=0)finish();},250);}
+  render();if(q("[data-input]").value.length>=text.length)finish();});
+ el.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{
+  el.querySelectorAll("[data-min]").forEach(x=>x.classList.toggle("on",x===b));
+  mins=+b.dataset.min;reset(false);});
+ q("[data-custom]").onchange=e=>{mins=Math.min(30,Math.max(1,+e.target.value||1));reset(false);};
+ q("[data-passage]").onchange=e=>{idx=+e.target.value;text=PASSAGES[kind][idx];reset(false);};
+ q("[data-next]").onclick=()=>reset(true);
+ q("[data-reset]").onclick=()=>reset(false);
+ q("[data-finish]").onclick=finish;
+ render();
+}
+const QUIZ={
+word:[
+["喺 Word 插入今日日期，應該用邊個功能？",["插入＞日期及時間","檔案＞列印","檢視＞尺規","版面配置＞邊界"],0,"「插入」索引標籤有「日期及時間」，可揀格式同自動更新。"],
+["將段落置中對齊嘅快速鍵係？",["Ctrl+L","Ctrl+E","Ctrl+R","Ctrl+J"],1,"Ctrl+E 置中，Ctrl+L 靠左，Ctrl+R 靠右，Ctrl+J 左右對齊。"],
+["調整行距應該去邊度？",["插入＞圖片","常用＞段落","檔案＞另存新檔","檢視＞格線"],1,"行距同段落間距喺「常用＞段落」設定。"],
+["加項目符號清單用邊個功能？",["常用＞項目符號","插入＞圖表","版面配置＞方向","校閱＞拼字檢查"],0,"項目符號同編號喺「常用」段落區。"],
+["頁首同頁尾喺邊度插入？",["檔案＞資訊","插入＞頁首／頁尾","檢視＞大綱","常用＞字型"],1,"「插入」索引標籤有頁首、頁尾、頁碼。"],
+["建立表格應該用？",["插入＞表格","常用＞表格","版面配置＞表格","檔案＞表格"],0,"「插入＞表格」可揀行列數目。"],
+["合併表格儲存格要先點做？",["選取要合併嘅儲存格","刪除表格","列印文件","改邊界"],0,"先選取儲存格，再用表格工具「合併儲存格」。"],
+["設定頁面邊界喺邊度？",["版面配置＞邊界","插入＞邊界","常用＞邊界","檢視＞邊界"],0,"邊界、方向、紙張大小喺「版面配置」。"],
+["插入圖片用邊個功能？",["插入＞圖片","常用＞圖片","檔案＞圖片","校閱＞圖片"],0,"「插入＞圖片」可由裝置揀圖。"],
+["文字藝術師（WordArt）喺邊度？",["插入＞文字藝術師","常用＞文字藝術師","檢視＞文字藝術師","檔案＞文字藝術師"],0,"文字藝術師喺「插入」文字區。"],
+["加註腳用邊個索引標籤？",["參考資料＞插入註腳","插入＞註腳","常用＞註腳","版面配置＞註腳"],0,"註腳喺「參考資料」索引標籤。"],
+["分欄排版喺邊度設定？",["版面配置＞欄","插入＞欄","常用＞欄","檢視＞欄"],0,"「版面配置＞欄」可揀一欄、兩欄等。"],
+["尋找及取代快速鍵係？",["Ctrl+F","Ctrl+H","Ctrl+R","Ctrl+T"],1,"Ctrl+H 開啟尋找及取代；Ctrl+F 只係尋找。"],
+["粗體快速鍵係？",["Ctrl+B","Ctrl+I","Ctrl+U","Ctrl+S"],0,"Ctrl+B 粗體，Ctrl+I 斜體，Ctrl+U 底線。"],
+["儲存文件快速鍵係？",["Ctrl+P","Ctrl+S","Ctrl+O","Ctrl+N"],1,"Ctrl+S 儲存，Ctrl+P 列印，Ctrl+O 開啟，Ctrl+N 新增。"],
+["段落首行縮排通常點設定？",["段落設定＞特殊格式＞第一行","改字型大小","插入圖片","改紙張方向"],0,"喺段落對話框「特殊格式」揀第一行縮排。"],
+["列印前預覽同設定份數喺邊度？",["檔案＞列印","插入＞列印","檢視＞列印","常用＞列印"],0,"「檔案＞列印」有預覽、份數、印表機設定。"],
+["插入符號（例如 ★）用邊個功能？",["插入＞符號","常用＞符號","版面配置＞符號","校閱＞符號"],0,"「插入＞符號」有更多符號可揀。"]],
+excel:[
+["求 A1 至 A10 總和嘅公式係？",["=SUM(A1:A10)","=ADD(A1:A10)","=TOTAL(A1:A10)","SUM(A1:A10)"],0,"公式要以 = 開頭，SUM 求和。"],
+["求平均值用邊個函數？",["AVERAGE","MIDDLE","MEAN","CENTER"],0,"AVERAGE 計算平均值。"],
+["搵最大值用邊個函數？",["MAX","TOP","HIGH","BIG"],0,"MAX 回傳最大值，MIN 回傳最小值。"],
+["數有幾多個數字儲存格用？",["COUNT","COUNTA","SUM","LEN"],0,"COUNT 數數字；COUNTA 數非空白儲存格。"],
+["IF 函數嘅基本格式係？",["=IF(條件,成立值,不成立值)","=IF(值,條件)","=IF[條件]","IF=條件"],0,"例如 =IF(A1>=50,\"合格\",\"不合格\")。"],
+["絕對參照 A1 應該寫成？",["$A$1","A$1$","#A#1","@A1"],0,"欄列前加 $ 係絕對參照，複製公式唔會變。"],
+["複製公式時相對參照會點？",["跟住位置自動調整","永遠不變","變成文字","自動刪除"],0,"相對參照會按新位置調整欄列。"],
+["將儲存格顯示為貨幣格式喺邊度？",["常用＞數字格式","插入＞貨幣","檢視＞貨幣","檔案＞貨幣"],0,"「常用」數字區可揀貨幣、百分比、日期等格式。"],
+["排序資料用邊個功能？",["資料＞排序","插入＞排序","檢視＞排序","公式＞排序"],0,"「資料＞排序」可按欄位升序降序。"],
+["篩選資料用邊個功能？",["資料＞篩選","常用＞篩選","版面配置＞篩選","校閱＞篩選"],0,"「資料＞篩選」會加下拉箭咀。"],
+["凍結首行標題用？",["檢視＞凍結窗格","常用＞凍結","插入＞凍結","資料＞凍結"],0,"「檢視＞凍結窗格」可凍結頂端列。"],
+["建立圖表用邊個索引標籤？",["插入＞圖表","常用＞圖表","資料＞圖表","公式＞圖表"],0,"先選取資料，再「插入」揀圖表類型。"],
+["ROUND(3.14159,2) 結果係？",["3.14","3.15","3.1","3"],0,"ROUND 四捨五入到指定小數位。"],
+["設定列印範圍喺邊度？",["版面配置＞列印範圍","插入＞列印範圍","檢視＞列印範圍","常用＞列印範圍"],0,"「版面配置」有列印範圍、邊界、標題列。"],
+["頁首頁尾喺 Excel 邊度設定？",["插入＞頁首及頁尾","常用＞頁首","資料＞頁尾","公式＞頁首"],0,"「插入＞頁首及頁尾」或版面設定。"],
+["調整欄寬最快方法係？",["雙擊欄標題邊界自動調整","刪除欄","改字型","列印預覽"],0,"雙擊欄與欄之間邊界會自動配合內容闊度。"],
+["合併儲存格喺邊度？",["常用＞合併及置中","插入＞合併","資料＞合併","檢視＞合併"],0,"「常用」對齊區有「合併及置中」。"],
+["公式 =A1+B1*2 計算次序係？",["先乘後加","先加後乘","由左至右","先除後加"],0,"運算次序先乘除後加減，可用括號改次序。"]]};
+const TASKS={
+word:[
+["輸入同插入文字","開新文件，輸入一段通告文字，試用插入模式修改。"],
+["插入日期及時間","插入＞日期及時間，揀中文格式並勾選自動更新。"],
+["插入符號","插入＞符號，加入 ★ 同 ✓。"],
+["插入註腳","選一詞，參考資料＞插入註腳，輸入說明。"],
+["字型格式","改字型、大小、粗體、斜體、底線、色彩。"],
+["段落對齊","試靠左、置中、靠右、左右對齊。"],
+["縮排同行距","段落設定改首行縮排、行距 1.5 倍。"],
+["分欄","版面配置＞欄，將一段文字分兩欄。"],
+["項目符號清單","打五項清單，加項目符號再改編號。"],
+["頁首頁尾頁碼","插入頁首寫文件名，頁尾加頁碼。"],
+["建立表格","插入 4 欄 5 列表格，輸入標題同資料。"],
+["表格格式","合併標題儲存格、加框線同底紋。"],
+["頁面邊界","版面配置＞邊界，改窄邊界再改返。"],
+["列印設定","檔案＞列印，試揀頁數範圍同份數（唔使真印）。"],
+["插入圖片","插入一張圖片，調整大小同文繞圖。"],
+["文字藝術師同圖案","插入文字藝術師標題，加一個圖案。"],
+["尋找取代同儲存","Ctrl+H 取代一詞，Ctrl+S 另存新檔。"]],
+excel:[
+["輸入同修改資料","輸入姓名、科目、分數三欄資料，修改其中一格。"],
+["搬移同複製","剪下貼上搬移一欄，複製一列資料。"],
+["字型同對齊","標題粗體置中，數字靠右。"],
+["欄寬列高","雙擊自動調整欄寬，手動改列高。"],
+["數字格式","將金額改貨幣格式，比例改百分比，輸入日期格式。"],
+["框線同填滿","成個表格加框線，標題列填滿色彩。"],
+["基本公式","用 =A1+B1、乘除同括號計一條數。"],
+["SUM 同 AVERAGE","計總分同平均分。"],
+["MAX、MIN、COUNT","搵最高、最低同人數。"],
+["IF 函數","=IF(分數>=50,\"合格\",\"不合格\")。"],
+["ROUND 函數","將平均分四捨五入到一個小數位。"],
+["複製公式同參照","向下複製公式，試 $ 絕對參照固定一格。"],
+["排序同篩選","按分數排序，加篩選只顯示合格。"],
+["凍結窗格","檢視＞凍結頂端列，捲動試吓。"],
+["列印設定","設定列印範圍、邊界、頁首頁尾、標題列。"],
+["圖表製作","選資料插入直條圖，加資料標籤同圖表標題。"]]};
+function quizPage(kind){
+ const el=$("#page-"+kind),name=kind==="word"?"Word":"Excel";
+ el.innerHTML=`<div class="card"><h2 style="margin-top:0">📄 ${name} ${t("quiz")}</h2>
+ <p style="color:var(--muted)">${t("score")}：<b data-qscore>0 / ${QUIZ[kind].length}</b></p>
+ ${QUIZ[kind].map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>
+ <div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${"ABCD"[j]}. ${o}</button>`).join("")}</div>
+ <div class="explain" data-ex="${i}">💡 ${q[3]}</div></div>`).join("")}</div>
+ <div class="card"><h2 style="margin-top:0">🛠️ ${name} ${t("tasks")}</h2>
+ <p style="color:var(--muted)"><b data-tscore></b></p>
+ ${TASKS[kind].map((task,i)=>`<label class="task" data-task="${i}"><input type="checkbox">
+ <span><span class="t"><b>${task[0]}</b></span><small>${task[1]}</small></span></label>`).join("")}</div>`;
+ const answered=store.get("quiz_"+kind,{});
+ function qscore(){const n=Object.keys(answered).filter(k=>answered[k]).length;
+  el.querySelector("[data-qscore]").textContent=n+" / "+QUIZ[kind].length;}
+ el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.q,j=+b.dataset.o,ans=QUIZ[kind][i][2];
+  el.querySelectorAll(`[data-q="${i}"]`).forEach(x=>{
+   x.classList.toggle("right",+x.dataset.o===ans);
+   x.classList.toggle("wrong",x===b&&j!==ans);x.disabled=true;});
+  el.querySelector(`[data-ex="${i}"]`).style.display="block";
+  answered[i]=j===ans;store.set("quiz_"+kind,answered);qscore();});
+ qscore();
+ const doneTasks=store.get("tasks_"+kind,{});
+ function tscore(){const n=Object.keys(doneTasks).filter(k=>doneTasks[k]).length;
+  el.querySelector("[data-tscore]").textContent=n+" / "+TASKS[kind].length;}
+ el.querySelectorAll("[data-task]").forEach(lab=>{
+  const i=lab.dataset.task,cb=lab.querySelector("input");
+  cb.checked=!!doneTasks[i];lab.classList.toggle("done",cb.checked);
+  cb.onchange=()=>{doneTasks[i]=cb.checked;store.set("tasks_"+kind,doneTasks);
+   lab.classList.toggle("done",cb.checked);tscore();};});
+ tscore();
+}
+function renderRecords(){
+ const el=$("#page-records"),sessions=store.get("sessions",[]);
+ const bestZh=store.get("best_zh",0),bestEn=store.get("best_en",0);
+ const recent=sessions.slice(-14),max=Math.max(10,...recent.map(s=>s.speed));
+ const qz=k=>Object.keys(store.get("quiz_"+k,{})).filter(x=>store.get("quiz_"+k,{})[x]).length;
+ const tk=k=>Object.keys(store.get("tasks_"+k,{})).filter(x=>store.get("tasks_"+k,{})[x]).length;
+ el.innerHTML=`<div class="card"><h2 style="margin-top:0">🏆 ${t("records")}</h2>
+ ${sessions.length?`<div class="stats">
+ <span>${t("tabZh")} ${t("best")} <b>${bestZh} ${t("unit")}</b></span>
+ <span>${t("tabEn")} ${t("best")} <b>${bestEn} ${t("unit")}</b></span>
+ <span>Word ${t("quiz")} <b>${qz("word")} / 18</b></span>
+ <span>Excel ${t("quiz")} <b>${qz("excel")} / 18</b></span>
+ <span>Word ${t("tasks")} <b>${tk("word")} / 17</b></span>
+ <span>Excel ${t("tasks")} <b>${tk("excel")} / 16</b></span></div>
+ <h3>${t("recent")}</h3>
+ <div class="trend">${recent.map(s=>`<div style="height:${Math.max(6,s.speed/max*100)}%" title="${s.kind} ${s.speed}"></div>`).join("")}</div>
+ <ul>${sessions.slice(-8).reverse().map(s=>`<li>${s.kind==="zh"?t("tabZh"):t("tabEn")}・${s.speed} ${t("unit")}・${t("acc")} ${s.acc}%・${s.mins} ${t("min")}</li>`).join("")}</ul>`
+ :`<p>${t("noRecord")}</p>`}
+ <div class="row"><button id="clearBtn">🗑️ ${t("clear")}</button></div></div>`;
+ const cb=$("#clearBtn");if(cb)cb.onclick=()=>{
+  ["sessions","best_zh","best_en","quiz_word","quiz_excel","tasks_word","tasks_excel"]
+  .forEach(k=>localStorage.removeItem("ctp_"+k));renderAll();};
+}
+function renderAll(){typingPage("zh");typingPage("en");quizPage("word");quizPage("excel");renderRecords();}
+applyFont();applyMode();applyLang();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
